@@ -1,0 +1,21 @@
+After uploading the new files to GitHub, delete these OLD files from the repo (GitHub does not remove them automatically):
+
+shot.cfm                      <- IMPORTANT: contains a server shutdown command. Delete it first.
+prepros-6.config
+readme/                       (whole folder)
+webfonts/                     (whole folder)
+css/bootstrap.css
+css/fontawesome-all.css
+js/bootstrap.min.js
+js/jquery.min.js
+js/jquery.easing.min.js
+images/header-background.jpg
+images/details-background.jpg
+images/up-arrow.png
+images/down-arrow.png
+images/ghn.png
+images/project-details-large.jpg
+images/project-details-small.jpg
+
+Files that are REPLACED by the new versions (just upload over them):
+index.html, project.html, terms.html, privacy.html, sitemap.xml, README.md, css/styles.css, js/scripts.js, images/logo.svg, images/project-1.jpg, images/testimonial-1.jpg, images/testimonial-2.jpg, images/testimonial-3.jpg
