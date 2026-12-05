@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-title-ar="فاحص السيرة الذاتية المجاني | سي في ستوديو دبي">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free CV Checker Dubai | CV Studio Dubai</title>
+<meta name="description" content="Free CV checker for UAE job seekers. Upload your CV and see what ATS software and UAE recruiters will notice, in about a minute.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#10243A">
+<link rel="canonical" href="https://cvstudio.qzz.io/checker.html">
+<meta property="og:title" content="Free CV Checker Dubai | CV Studio Dubai">
+<meta property="og:description" content="Upload your CV and see what ATS software and UAE recruiters will notice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cvstudio.qzz.io/checker.html">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2">
+<style>
+.ck{padding-block:40px 60px}
+.ck h1{font-size:clamp(1.9rem,7vw,2.8rem);font-weight:800;margin:6px 0 10px}
+.ck .sub{color:var(--muted);max-width:640px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.card h2{font-size:1.2rem;margin-bottom:8px}
+.card h3{font-size:1.02rem;margin:20px 0 6px}
+.drop{display:block;border:2px dashed var(--line);border-radius:var(--r);padding:26px 16px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop:hover{border-color:var(--green)}
+.drop b{display:block;font-size:1.02rem}
+.drop span{color:var(--muted);font-size:.9rem}
+#cv{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.note{color:var(--muted);font-size:.88rem;margin-top:10px}
+.err{color:#C0392B;font-weight:700;margin-top:10px}
+.busy{margin-top:12px;color:var(--muted)}
+.score{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:800;color:#fff;flex:none;background:var(--green)}
+.item{border-left:4px solid var(--green);background:var(--bg);border-radius:8px;padding:10px 14px;margin:8px 0}
+.item.high{border-left-color:#C0392B}
+.item.med{border-left-color:#D68910}
+.item.low{border-left-color:#5B8DB8}
+.item b{display:block}
+.item span{color:var(--muted);font-size:.94rem;display:block}
+.ev{margin-top:6px;padding:6px 10px;border-radius:6px;background:rgba(127,127,127,.12);font-size:.88rem;font-style:italic;word-break:break-word}
+.cats{display:grid;gap:10px;margin:14px 0 6px}
+.cat{font-size:.9rem}
+.cat div.t{display:flex;justify-content:space-between;margin-bottom:4px}
+.trk{height:8px;border-radius:6px;background:rgba(127,127,127,.2);overflow:hidden}
+.trk i{display:block;height:100%;border-radius:6px;background:var(--green)}
+.good{padding:12px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--green);margin:12px 0}
+details.ok summary{cursor:pointer;font-weight:700;margin-top:14px}
+.cta{background:var(--navy);color:#fff;border-radius:var(--r);padding:24px;text-align:center}
+.cta p{color:#D5DEE9;margin:6px 0 14px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:var(--r);background:var(--green);color:#fff;font-weight:800}
+[hidden]{display:none!important}
+html[dir=rtl] #result{direction:ltr;text-align:left}
+</style>
+<style id="v2">/* ===== v2: menu, before/after, wide screens ===== */
+.links a{white-space:nowrap}
+.links a.navck{color:var(--green);font-weight:800}
+@media(min-width:1100px){.links a.m{display:none}}
+.cmp.v2{max-width:640px;height:440px}
+.cmp.v2 .layer{display:grid;grid-template-columns:1fr;grid-template-rows:58px 66px 120px 50px 50px;gap:4px;padding:32px 14px 8px;font-size:.7rem;line-height:1.4}
+.cmp.v2 .layer.after{padding:32px 14px 8px}
+.cmp.v2 .row{position:relative;overflow:hidden;min-width:0}
+.cmp.v2 .layer.before .row{padding-left:22px}
+.cmp.v2 .layer.after .row{padding-right:22px}
+.cmp.v2 .layer.before h4{margin:0 0 3px;font-size:.8rem}
+.cmp.v2 .layer.before p{margin:0}
+.cmp.v2 .layer.after .cv-h{margin:0;padding-bottom:6px}
+.cmp.v2 .cv-t{margin:0 0 2px}
+.pin{position:absolute;top:1px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font:800 .6rem Manrope,sans-serif;color:#fff;font-style:normal;z-index:1}
+.layer.before .pin{left:0;background:#B42318}
+.layer.after .pin{right:0;background:var(--green)}
+@media(max-width:480px){.cmp.v2{height:490px}.cmp.v2 .layer{grid-template-rows:62px 86px 150px 58px 58px}}
+.cmp-btns{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.cmp-btns button{min-height:44px;padding:0 18px;border-radius:var(--r);border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 .9rem Manrope,sans-serif;cursor:pointer}
+.cmp-btns button:hover{border-color:var(--green)}
+.why{list-style:none;padding:0;max-width:640px;margin:22px auto 0;display:grid;gap:10px}
+.why li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 12px 50px;position:relative;font-size:.9rem;text-align:left}
+.why li>i{position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 .75rem Manrope,sans-serif;font-style:normal}
+.why b{display:block;margin-bottom:2px}
+.why .x{display:block;color:#E0574A}
+.why .v{display:block;color:var(--green)}
+@media(min-width:1200px){.wrap{max-width:1240px;padding:0 32px}.hero{padding:96px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" id="logo" href="index.html" aria-label="CV Studio Dubai home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" rx="11" fill="#10243A" stroke="#2F5278"/><path d="M11 8h12l7 7v17a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V10a2 2 0 0 1 1-2z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M23 8v7h7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="20" r="3" fill="#25D3A2"/><path d="M14.500 29c.6-3 2.800-4.500 5.500-4.500s4.900 1.500 5.500 4.500z" fill="#25D3A2"/><path d="M4 14V9a5 5 0 0 1 5-5h5M36 26v5a5 5 0 0 1-5 5h-5" fill="none" stroke="#25D3A2" stroke-width="2" stroke-linecap="round"/></svg><span class="lt" id="lt">CV Studio <b>Dubai</b></span></a>
+    <nav class="links" id="nav" aria-label="Main"><a class="navck" href="checker.html">Free CV Checker</a><a class="m" href="index.html#uae">Why UAE CVs</a><a class="m" href="index.html#process">How it works</a><a href="index.html#pricing">Pricing</a><a class="m" href="index.html#about">About</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a><a class="m" href="index.html#upload">Send your CV</a></nav>
+    <div class="nav-r"><button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  </div>
+</header>
+
+<main class="wrap ck">
+  <p class="eyebrow">Free tool</p>
+  <h1>Free ATS CV Checker</h1>
+  <p class="sub">Upload your CV (PDF or Word). We read it in your browser the way ATS software and a UAE recruiter would: wording, numbers, dates, gaps, UAE details and, if you paste a job advert, keyword match. Your file is not uploaded anywhere.</p>
+
+  <section class="card">
+    <h2>1. Upload your CV</h2>
+    <label class="drop" for="cv">
+      <b id="fname">Tap to choose your CV</b>
+      <span>PDF or DOCX, up to 5 MB</span>
+    </label>
+    <input id="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <label for="jd" style="display:block;margin-top:16px"><b>Optional: paste the job advert</b> <span class="note">to see your ATS keyword match</span></label>
+    <textarea id="jd" rows="5" placeholder="Paste the full job description here…" style="width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit"></textarea>
+    <p id="err" class="err" hidden></p>
+    <p id="busy" class="busy" hidden>Reading your CV…</p>
+    <p class="note">Your file stays on your device.</p>
+  </section>
+
+  <section class="card" id="result" hidden aria-live="polite"></section>
+
+  <section class="cta" id="cta" hidden>
+    <h2 style="color:#fff" id="ctaH">Want us to fix it?</h2>
+    <p id="ctaP">Send your CV on WhatsApp for a free review.</p>
+    <a id="wa" href="#" target="_blank" rel="noopener">Send my CV on WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© CV Studio Dubai · CV writing service in Dubai, UAE</div>
+  <div class="wrap links2"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+  var MAX = 5 * 1024 * 1024, last = null, tmr;
+  var $ = function(i){ return document.getElementById(i); };
+  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var MON = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  var MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function cut(s,n){ s = s.replace(/\s+/g,' ').trim(); return s.length > n ? s.slice(0,n-1) + '…' : s; }
+
+  /* ---------- file reading (keeps line breaks) ---------- */
+  function readPdf(buf){
+    return pdfjsLib.getDocument({data: buf}).promise.then(function(doc){
+      var pages = [], p = Promise.resolve();
+      for (var n = 1; n <= doc.numPages; n++) (function(i){
+        p = p.then(function(){ return doc.getPage(i).then(function(pg){ return pg.getTextContent(); }); })
+             .then(function(tc){
+               var out = '', ly = null;
+               tc.items.forEach(function(t){
+                 var y = t.transform[5];
+                 if (ly !== null && Math.abs(y - ly) > 3) out += '\n';
+                 else if (out && !/\s$/.test(out)) out += ' ';
+                 out += t.str; ly = y;
+               });
+               pages.push(out);
+             });
+      })(n);
+      return p.then(function(){ return {text: pages.join('\n'), pages: doc.numPages}; });
+    });
+  }
+
+  function readDocx(buf){
+    return JSZip.loadAsync(buf).then(function(z){
+      return z.file('word/document.xml').async('string');
+    }).then(function(xml){
+      var t = xml.replace(/<\/w:p>/g, '\n').replace(/<w:br[^>]*\/>/g, '\n').replace(/<w:tab\/>/g, ' ').replace(/<[^>]+>/g, '');
+      var el = document.createElement('textarea'); el.innerHTML = t;
+      return {text: el.value, pages: Math.max(1, Math.round(el.value.split(/\s+/).length / 500))};
+    });
+  }
+
+  /* ---------- analysis ---------- */
+  var STRONG = /^(led|managed|delivered|increased|reduced|built|developed|implemented|designed|launched|supervised|trained|coordinated|achieved|improved|created|negotiated|streamlined|generated|maintained|oversaw|directed|organised|organized|resolved|prepared|monitored|audited|handled|processed|prevented|secured|enforced|conducted|investigated|installed|repaired|sold|served|opened|closed|ensured|reported|inspected|patrolled|issued|planned|analysed|analyzed|collaborated|mentored|recruited|reviewed|executed|operated|drove|delivered)$/;
+  var NOTVERB = /^(skilled|experienced|qualified|motivated|dedicated|detailed|talented|certified|educated|seasoned|committed|related|based|limited|advanced|detail|united|trained)$/;
+  var WEAK = /^(responsible|duties|worked|helped|assisted|involved|tasked|participated|was|were|did|doing|taking|looking|checking|having)$/;
+  var CL = ['hard working','hardworking','hard-working','team player','good communication','excellent communication','results-oriented','result oriented','self-motivated','detail-oriented','detail oriented','dynamic','passionate','fast learner','quick learner','honest','punctual','think outside the box','go-getter','responsible for','references available','seeking a challenging','challenging position','people person'];
+  var TITLE = /(manager|officer|engineer|supervisor|accountant|executive|assistant|coordinator|specialist|analyst|developer|designer|driver|technician|administrator|consultant|director|nurse|teacher|sales|receptionist|cashier|guard|agent|secretary|lead|representative|associate|intern|graduate|electrician|chef|barista|merchandiser|storekeeper|operator|inspector|clerk|controller|architect)/i;
+  var EDU = /(bachelor|master|bsc|msc|b\.?com|m\.?com|mba|diploma|degree|university|college|school|matric|intermediate|certificate|graduat)/i;
+  var STOP = /^(the|and|for|with|you|your|our|are|will|this|that|from|have|has|can|all|any|who|what|about|into|their|them|they|such|etc|also|other|more|must|should|would|able|ability|work|working|team|role|job|candidate|candidates|required|requirements|responsibilities|responsibility|experience|years|year|skills|skill|strong|knowledge|including|within|across|looking|join|company|position|plus|good|excellent|well|using|use|based|new|high|level|least|minimum|preferred|essential|duties|apply|hiring|seeking|opportunity|ensure|support|provide|related|not|one|two|its|than|may|both|each|day|time|full|part|degree|nationality|salary|benefits)$/;
+  function stem(w){ return w.replace(/[.\-]+$/, '').replace(/(ing|ed|es|s)$/, ''); }
+  function atsMatch(cv, jd){
+    var re = /[a-z][a-z+#.\-]{2,}/g, jw = jd.toLowerCase().match(re) || [], freq = {};
+    jw.forEach(function(w){ w = w.replace(/[.\-]+$/, ''); if (w.length < 3 || STOP.test(w)) return; var k = stem(w); (freq[k] = freq[k] || {n:0, w:w}).n++; });
+    var keys = Object.keys(freq).sort(function(a, b){ return freq[b].n - freq[a].n; }).slice(0, 25), have = {};
+    (cv.toLowerCase().match(re) || []).forEach(function(w){ have[stem(w)] = 1; });
+    var hit = [], miss = [];
+    keys.forEach(function(k){ (have[k] ? hit : miss).push(freq[k].w); });
+    return {pct: keys.length ? Math.round(hit.length / keys.length * 100) : 0, hit: hit, miss: miss, n: keys.length};
+  }
+  var NOW = (function(){ var d = new Date(); return d.getFullYear() + d.getMonth()/12; })();
+  var M = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?,?\\s*';
+  function fmtY(v){ var y = Math.floor(v), m = Math.min(11, Math.max(0, Math.round((v - y) * 12))); return MN[m] + ' ' + y; }
+
+  function analyse(raw, pages, jd){
+    var text = raw.replace(/\b(0?[1-9]|1[0-2])[\/.](19|20)(\d\d)\b/g, function(_, m, a, b){ return MON[m-1] + ' ' + a + b; });
+    var lines = text.split('\n').map(function(l){ return l.replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    var words = text.split(/\s+/).filter(Boolean).length;
+    function head(re){ return lines.some(function(l){ return l.split(' ').length <= 5 && re.test(l); }); }
+    var hasExp = head(/\b(work experience|professional experience|experience|employment history|work history|employment|career history)\b/i);
+    var hasEdu = head(/\b(education|qualifications?|academic)\b/i);
+    var hasSkills = head(/\b(skills|competencies|technical skills|core skills)\b/i);
+    var email = text.match(/[\w.+-]+@[\w-]+\.[\w.-]+/);
+    var phone = /(\+?\d[\d\s\-()]{8,}\d)/.test(text);
+    var signals = [!!email, phone, hasExp, hasEdu, hasSkills].filter(Boolean).length;
+
+    if (words < 120) return {notCv: true, reason: 'We could not find enough readable text (' + words + ' words). If your file is a scan or an image, ATS software cannot read it either. Export it again from Word or Google Docs as text.'};
+    if (words < 120 || signals < 3) return {notCv: true, reason: 'This does not look like a CV. A CV normally has contact details and sections such as Experience, Education and Skills. Please upload your CV.'};
+
+    var C = {
+      contact:{n:'Contact & UAE essentials',m:20,g:0}, content:{n:'Content & impact',m:30,g:0},
+      lang:{n:'Language & polish',m:20,g:20}, struct:{n:'Structure & readability',m:15,g:0}, time:{n:'Career timeline',m:15,g:0}
+    };
+    var F = [];
+    function f(sev, t, w, ev){ F.push({s:sev, t:t, w:w, e:ev || []}); }
+    function ok(t){ F.push({s:'ok', t:t, w:'', e:[]}); }
+    function pts(c, n){ C[c].g += n; }
+    function sub(n){ C.lang.g = Math.max(0, C.lang.g - n); }
+
+    /* contact + UAE */
+    if (email){
+      var bad = /(\d{4,}|cool|sexy|boy|girl|king|queen|princess|baby|love|hot|angel)/i.test(email[0].split('@')[0]);
+      if (bad){ pts('contact', 2); f('low', 'Email address may look unprofessional', 'Recruiters judge quickly. A name-based address (firstname.lastname@) looks more serious.', [email[0]]); }
+      else { pts('contact', 4); ok('Professional email address'); }
+    } else f('high', 'No email address found', 'Add your email in plain text near the top, not in a header box or image.');
+    if (phone){ pts('contact', 4); ok('Phone number found'); } else f('high', 'No phone number found', 'Recruiters in the UAE usually call or WhatsApp first. Add it at the top.');
+    if (/(dubai|abu dhabi|sharjah|ajman|ras al|fujairah|umm al|\buae\b|u\.a\.e|united arab emirates)/i.test(lines.slice(0,12).join(' '))){ pts('contact', 2); ok('UAE location shown at the top'); }
+    else f('low', 'No UAE location near your contact details', 'Recruiters filter by location. Add your city, for example "Dubai, UAE".');
+    if (/(visa|residence|resident|emirates id|golden|visit|cancelled|own transfer)/i.test(text)){ pts('contact', 5); ok('Visa or residency status mentioned'); }
+    else f('med', 'Visa status is missing', 'UAE recruiters usually ask this first. Add a line like "Visa: Employment visa, can join immediately".');
+    if (/(notice period|available (immediately|from|to join)|availability|joining|can join|immediate)/i.test(text)){ pts('contact', 3); ok('Notice period or availability mentioned'); }
+    else f('med', 'Notice period or availability is missing', 'Recruiters need to plan your joining date. Add "Notice period: 30 days" or "Available immediately".');
+    if (/linkedin/i.test(text)){ pts('contact', 2); ok('LinkedIn link found'); } else f('low', 'No LinkedIn link', 'UAE recruiters often check LinkedIn. Add your profile URL under your contact details.');
+    if (/(driver|delivery|rider|chauffeur)/i.test(text) && !/licen[sc]e/i.test(text)) f('med', 'Driving licence is not mentioned', 'For driving and delivery roles, add your licence type and whether it is a UAE licence.');
+
+    /* content */
+    var content = lines.filter(function(l){ return l.split(' ').length >= 4 && l.indexOf('@') < 0; });
+    var nC = Math.max(1, content.length), strong = 0, weak = 0, weakL = [], numN = 0, noNumStrong = [];
+    content.forEach(function(l){
+      var w = l.replace(/^[^A-Za-z]+/, '').split(' ')[0].toLowerCase().replace(/[^a-z]/g, '');
+      var isStrong = STRONG.test(w) || (/ed$/.test(w) && w.length > 4 && !NOTVERB.test(w) && !WEAK.test(w));
+      var isWeak = WEAK.test(w);
+      var hasNum = /\d/.test(l.replace(/(19|20)\d{2}/g,'').replace(/\b\d{1,2}[\/.]\d{1,2}\b/g,'').replace(/\+?\d[\d\s\-()]{7,}\d/g,''));
+      if (isStrong) strong++;
+      if (isWeak){ weak++; if (weakL.length < 2) weakL.push(l); }
+      if (hasNum) numN++; else if (isStrong && noNumStrong.length < 2) noNumStrong.push(l);
+    });
+    if (content.length < 4){ f('high', 'Very little achievement text', 'We found almost no descriptive lines under your jobs. Recruiters need 3 to 5 short bullets per role.'); }
+    else {
+      var sS = strong / nC, wS = weak / nC;
+      pts('content', Math.max(0, Math.min(10, Math.round(10 * (sS / 0.45) - 10 * wS))));
+      if (wS >= 0.12) f(wS >= 0.3 ? 'high' : 'med', 'Your experience reads like a list of duties', 'Lines like "Responsible for…" describe your job, not your results. Recruiters want what you achieved or improved.', weakL);
+      else if (sS < 0.25) f('med', 'Few strong action verbs', 'Start bullets with verbs like Led, Reduced, Delivered or Supervised so each line shows what you did.');
+      else ok('Bullets start with action verbs');
+      var r = numN / nC;
+      pts('content', Math.round(12 * Math.min(1, r / 0.35)));
+      if (r < 0.12) f('high', 'Almost no numbers or results', 'Only ' + numN + ' of ' + content.length + ' lines contain a figure. Without numbers a recruiter cannot tell your level from anyone else\u2019s. Add team size, volume, time saved, money, customers.', noNumStrong.map(function(x){ return x + '  →  how many? what changed?'; }));
+      else if (r < 0.25) f('med', 'Few numbers in your achievements', 'Add a figure to more bullets: team size, sites covered, customers served, percentage improved.', noNumStrong);
+      else ok('Numbers and results shown');
+    }
+    /* summary */
+    var si = -1;
+    lines.forEach(function(l, i){ if (si < 0 && l.split(' ').length <= 4 && /^(professional |career |personal )?(summary|profile|objective|about me|career objective)\b/i.test(l)) si = i; });
+    var sumText = si >= 0 ? lines.slice(si + 1, si + 5).join(' ') : '';
+    var clTotal = 0, clFound = [];
+    CL.forEach(function(c){ var n = text.toLowerCase().split(c).length - 1; if (n){ clTotal += n; clFound.push(n > 1 ? c + ' (x' + n + ')' : c); } });
+    if (si < 0) f('med', 'No summary at the top', 'A 3 to 4 line summary with your role, years of experience and main strength helps a recruiter decide in seconds.');
+    else {
+      pts('content', 3);
+      var sl = sumText.toLowerCase(), gen = (CL.filter(function(c){ return sl.indexOf(c) >= 0; }).length >= 2) || /(seeking|looking for) (a|an) [^.]*(position|opportunity|role|job)/i.test(sumText) || /^(to |a )?(obtain|get|secure|seek)/i.test(sumText);
+      if (/\d/.test(sumText)) pts('content', 2); else f('low', 'Summary has no specifics', 'Mention your years of experience and your strongest area, for example "7+ years in residential security".', [cut(sumText, 110)]);
+      if (gen) f('high', 'Your summary is generic', 'It could belong to anyone. Replace goal statements and buzzwords with your role, experience and one proven strength.', [cut(sumText, 110)]);
+      else { pts('content', 3); ok('Summary is specific'); }
+    }
+
+    /* language */
+    var lp = (raw.match(/(^|[\s,(:|•-])(dubai|abu dhabi|sharjah|ajman|uae|english|arabic|urdu|hindi|pakistan|india|philippines|nepal|egypt)\b/g) || []).map(function(x){ return x.replace(/^[\s,(:|•-]+/, ''); });
+    var li = raw.match(/(^|\s)i\s(am|have|can|will|worked|did|was|want|like)\b[^.\n]{0,30}/g) || [];
+    if (lp.length || li.length){ sub(5); f('high', 'Spelling and capitalisation slips', 'Small errors tell a recruiter you did not proofread. Proper names and "I" need capital letters.', lp.slice(0,3).concat(li.slice(0,1)).map(function(x){ return cut(x, 50); })); } else ok('Capitalisation looks correct');
+    var rep = text.match(/\b([A-Za-z]{3,})\s+\1\b/i);
+    if (rep){ sub(3); f('med', 'Repeated word', 'The same word appears twice in a row.', [rep[0]]); }
+    if (clTotal >= 1){
+      sub(clTotal >= 6 ? 8 : clTotal >= 3 ? 5 : 2);
+      f(clTotal >= 3 ? 'high' : 'med', 'Generic phrases recruiters ignore', 'Everyone writes these, so they carry no information. Show it with a result instead of claiming it.', clFound.slice(0,6));
+    } else ok('No empty buzzwords');
+    if ((raw.match(/\b(I|my|me)\b/g) || []).length >= 4){ sub(3); f('low', 'Written in first person', 'CVs normally drop "I" and "my". Write "Supervised 8 officers", not "I supervised 8 officers".'); }
+    if (/\bobjective\b/i.test(text) && si >= 0 && /objective/i.test(lines[si])){ sub(2); f('med', 'Old-style "Objective" heading', 'An objective says what you want. A summary says what you offer, which is what employers read for.'); }
+    var pers = (text.match(/\b(religion|father'?s? name|marital status|date of birth|d\.?o\.?b\.?|passport\s*(?:no|number)|age)\s*[:\-–]/gi) || []).map(function(x){ return x.toLowerCase().replace(/[:\-–\s]+$/, ''); });
+    if (pers.length){
+      var heavy = pers.some(function(x){ return /religion|father|passport/.test(x); });
+      sub(heavy ? 4 : 2);
+      f(heavy ? 'med' : 'low', 'Personal details that take space and add risk', heavy ? 'Religion, father\u2019s name and passport numbers are not needed on a CV. Share documents only when an employer asks.' : 'Age, marital status and date of birth are optional. Use that space for skills and results.', pers.filter(function(x,i){ return pers.indexOf(x) === i; }));
+    }
+    var dense = content.filter(function(l){ return l.split(' ').length > 45; });
+    if (dense.length >= 2){ sub(3); f('med', 'Dense paragraphs', 'Long blocks of text are skimmed or skipped. Break them into short bullets with one result each.', [cut(dense[0], 90)]); }
+
+    /* structure */
+    hasExp ? (pts('struct', 4), ok('Clear Experience heading')) : f('high', 'No clear Experience heading', 'Use a standard heading like "Work Experience" so ATS software can find your jobs.');
+    hasEdu ? (pts('struct', 3), ok('Education section found')) : f('med', 'No Education heading', 'Add an "Education" section with degree, school and year.');
+    hasSkills ? (pts('struct', 3), ok('Skills section found')) : f('med', 'No Skills section', 'Add a "Skills" section using the same words as the job adverts you apply for.');
+    if (TITLE.test(lines.slice(0, 10).join(' '))){ pts('struct', 2); ok('Job title visible near the top'); } else f('med', 'No job title near the top', 'A recruiter should see the role you want in the first 5 seconds. Put it under your name.');
+    if ((pages === 1 || pages === 2) && words >= 250 && words <= 900) pts('struct', 3);
+    else { pts('struct', 1); f('low', pages > 2 ? 'CV is long (' + pages + ' pages)' : words < 250 ? 'CV is very short (' + words + ' words)' : 'CV text is very long (' + words + ' words)', pages > 2 || words > 900 ? 'Most recruiters prefer 1 to 2 pages. Keep the latest and most relevant roles in detail.' : 'Add more detail on duties, tools and results so recruiters can judge your level.'); }
+    if (/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(text)) f('low', 'Icons or symbols found', 'Icons can confuse ATS software. Use plain text bullets.');
+
+    /* timeline */
+    var rg = new RegExp('(' + M + ')?((?:19|20)\\d{2})\\s*(?:-|–|—|to|until|till)\\s*(?:(' + M + ')?((?:19|20)\\d{2})|(present|current|now|date|ongoing))', 'gi');
+    var ranges = [], lastEnd = 0, short = 0;
+    lines.forEach(function(l){
+      if (EDU.test(l)) return;
+      var m; rg.lastIndex = 0;
+      while ((m = rg.exec(l))){
+        var s = +m[2] + (m[1] ? Math.max(0, MON.indexOf(m[1].slice(0,3).toLowerCase())) / 12 : 0.5);
+        var e = m[5] ? NOW : +m[4] + (m[3] ? Math.max(0, MON.indexOf(m[3].slice(0,3).toLowerCase())) / 12 : 0.5);
+        if (e >= s && s > 1980 && e <= NOW + 1) ranges.push({s:s, e:e, now: !!m[5]});
+      }
+    });
+    ranges.sort(function(a, b){ return a.s - b.s; });
+    var total = 0, gaps = [], cur = null;
+    ranges.forEach(function(r){
+      if (r.e - r.s < 1 && !r.now) short++;
+      if (!cur) cur = {s:r.s, e:r.e};
+      else if (r.s <= cur.e + 0.0){ cur.e = Math.max(cur.e, r.e); }
+      else { total += cur.e - cur.s; if (r.s - cur.e > 1.2) gaps.push({a:cur.e, b:r.s}); cur = {s:r.s, e:r.e}; }
+      lastEnd = Math.max(lastEnd, r.e);
+    });
+    if (cur) total += cur.e - cur.s;
+    if (ranges.length >= 2){ pts('time', 6); ok('Dates shown for your jobs'); }
+    else if (ranges.length === 1){ pts('time', 3); f('med', 'Only one dated job found', 'Add start and end dates (month and year) for every role so recruiters can see your timeline.'); }
+    else f(hasExp ? 'high' : 'med', 'No job dates found', 'Add start and end dates for each job, for example "Jan 2021 – Mar 2024".');
+    if (ranges.length >= 2){
+      if (!gaps.length){ pts('time', 5); ok('No unexplained gaps'); }
+      else { pts('time', Math.max(0, 5 - gaps.length * 2.5)); f('med', 'Gap in your timeline', 'A recruiter will notice gaps over a year. Add one line explaining it (study, family, relocation, visa, training) so they do not assume the worst.', gaps.slice(0,3).map(function(g){ return 'About ' + fmtY(g.a) + ' to ' + fmtY(g.b); })); }
+      if (lastEnd >= NOW - 0.9) pts('time', 2); else f('high', 'Your latest job ended long ago', 'Your CV ends around ' + fmtY(lastEnd) + '. Recruiters will ask what you have done since. Add recent work, training or freelance activity.');
+      var cm = text.slice(0, 900).match(/(\d{1,2})\s*\+?\s*(?:years|yrs)/i), claimed = cm ? +cm[1] : null;
+      if (claimed && Math.abs(claimed - total) >= 3 && total > 0){ f('med', 'Years of experience do not match your dates', 'Your summary says ' + claimed + ' years, but the dates add up to about ' + Math.round(total) + '. Mismatches reduce trust.'); }
+      else pts('time', 2);
+      if (short >= 3) f('low', 'Several jobs under a year', 'Short roles stand out. If they were contracts or seasonal work, write that next to the job.');
+    } else pts('time', 2);
+
+    var ats = null;
+    if (jd && jd.split(/\s+/).length >= 30){
+      ats = atsMatch(raw, jd);
+      if (ats.pct < 50) f('high', 'Low keyword match with this job advert (' + ats.pct + '%)', 'ATS software ranks CVs by how many of the advert\u2019s words appear in them. Add the missing words where they are true for you (skills, tools, job titles).', ['Missing: ' + ats.miss.slice(0, 10).join(', ')]);
+      else if (ats.pct < 75) f('med', 'Moderate keyword match with this job advert (' + ats.pct + '%)', 'Add the missing words where they truthfully apply to you.', ['Missing: ' + ats.miss.slice(0, 10).join(', ')]);
+      else ok('Strong keyword match with the job advert (' + ats.pct + '%)');
+    }
+    var score = 0; Object.keys(C).forEach(function(k){ score += C[k].g; });
+    score = Math.max(0, Math.min(100, Math.round(score)));
+    var order = {high:0, med:1, low:2, ok:3};
+    F.sort(function(a, b){ return order[a.s] - order[b.s]; });
+    return {notCv:false, score:score, cats:C, items:F, words:words, ats:ats, view:{name:cut(lines[0], 40), email:email ? email[0] : '', phone:phone, roles:ranges.length, sec:{Experience:hasExp, Education:hasEdu, Skills:hasSkills, Summary:si >= 0}, preview:lines.slice(0, 30).join('\n')}};
+  }
+
+  /* ---------- display ---------- */
+  function render(res, still){
+    var box = $('result'), cta = $('cta'), wa = $('wa');
+    box.hidden = false;
+    if (res.notCv){ box.innerHTML = '<h2>Result</h2><p class="err" style="margin-top:0">' + esc(res.reason) + '</p>'; cta.hidden = true; return; }
+    var s = res.score, color = s >= 80 ? '#16866A' : s >= 55 ? '#D68910' : '#C0392B';
+    var verdict = s >= 85 ? 'Strong CV' : s >= 70 ? 'Good, with fixable gaps' : s >= 50 ? 'Needs real work' : 'Needs rewriting';
+    var issues = res.items.filter(function(i){ return i.s !== 'ok'; }), goods = res.items.filter(function(i){ return i.s === 'ok'; });
+    var high = issues.filter(function(i){ return i.s === 'high'; }).length;
+    var html = '<div class="score"><div class="ring" style="background:' + color + '">' + s + '</div><div><h2>CV readiness: ' + s + '/100 · ' + verdict + '</h2><p class="note" style="margin:0">' + issues.length + ' thing' + (issues.length === 1 ? '' : 's') + ' to improve, ' + high + ' important. This is an automatic reading of your text.</p></div></div>';
+    html += '<div class="cats">';
+    Object.keys(res.cats).forEach(function(k){ var c = res.cats[k], p = Math.round(c.g / c.m * 100); html += '<div class="cat"><div class="t"><span>' + esc(c.n) + '</span><span>' + Math.round(c.g) + '/' + c.m + '</span></div><div class="trk"><i style="width:' + p + '%"></i></div></div>'; });
+    html += '</div>';
+    var v = res.view;
+    html += '<h3>What ATS software sees</h3><div class="item"><b>Name read as: ' + esc(v.name) + '</b><span>Email: ' + (v.email ? esc(v.email) : 'not found') + ' · Phone: ' + (v.phone ? 'found' : 'not found') + ' · Dated roles: ' + v.roles + '</span><span>Sections: ' + Object.keys(v.sec).map(function(k){ return k + (v.sec[k] ? ' found' : ' MISSING'); }).join(' · ') + '</span></div>';
+    html += '<details class="ok"><summary>Show the raw text an ATS reads</summary><pre class="ev" style="white-space:pre-wrap;font-style:normal">' + esc(v.preview) + '</pre><p class="note">If this looks jumbled or has missing parts, an ATS will read it the same way.</p></details>';
+    if (res.ats) html += '<h3>Job advert match: ' + res.ats.pct + '%</h3><div class="trk"><i style="width:' + res.ats.pct + '%"></i></div><p class="note">Found: ' + esc(res.ats.hit.join(', ') || 'none') + '</p><p class="note">Missing: ' + esc(res.ats.miss.join(', ') || 'none') + '</p>';
+    else html += '<p class="note">Paste a job advert above to see how well this CV matches it.</p>';
+    if (!issues.length || (s >= 85 && !high)) html += '<div class="good"><b>Your CV is in good shape.</b> You probably do not need a rewrite. ' + (issues.length ? 'Fix the small points below and you are done.' : '') + '</div>';
+    if (issues.length){
+      html += '<h3>What a recruiter will notice</h3>';
+      issues.forEach(function(i){
+        html += '<div class="item ' + i.s + '"><b>' + esc(i.t) + '</b><span>' + esc(i.w) + '</span>' + i.e.map(function(e){ return '<div class="ev">' + esc(e) + '</div>'; }).join('') + '</div>';
+      });
+    }
+    if (goods.length) html += '<details class="ok"><summary>What is already working (' + goods.length + ')</summary>' + goods.map(function(g){ return '<div class="item"><b>' + esc(g.t) + '</b></div>'; }).join('') + '</details>';
+    html += '<p class="note"><b>What this check cannot see:</b> design and layout, photos, whether your facts are true, or how well your achievements are actually written beyond the patterns above. A person should always read the final CV.</p>';
+    box.innerHTML = html;
+
+    var top = issues.filter(function(i){ return i.s !== 'low'; }).slice(0, 3).map(function(i){ return i.t; });
+    if (s >= 85 && !high){ cta.hidden = true; }
+    else {
+      var strongCta = s < 70 || high >= 2;
+      $('ctaH').textContent = strongCta ? 'These need rewriting, not just formatting.' : 'Mostly there. Want a second opinion?';
+      $('ctaP').textContent = strongCta ? 'Send your CV on WhatsApp. We will tell you exactly what we would change, free, before you pay anything.' : 'Optional: send your CV on WhatsApp for a free manual review.';
+      var msg = 'Hello CV Studio Dubai, I used your free CV checker. My score is ' + s + '/100.' + (top.length ? ' Main issues: ' + top.join('; ') + '.' : '') + ' I would like a free review.';
+      wa.href = 'https://wa.me/971566601998?text=' + encodeURIComponent(msg);
+      cta.hidden = false;
+    }
+    if (!still) box.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  $('cv').addEventListener('change', function(e){
+    var f = e.target.files[0];
+    $('err').hidden = true; $('result').hidden = true; $('cta').hidden = true;
+    if (!f) return;
+    $('fname').textContent = f.name;
+    var isPdf = /\.pdf$/i.test(f.name), isDocx = /\.docx$/i.test(f.name);
+    if (!isPdf && !isDocx){ return showErr('Please choose a PDF or DOCX file. Old .doc files are not supported; save them as .docx first.'); }
+    if (f.size > MAX){ return showErr('This file is larger than 5 MB. Please choose a smaller file.'); }
+    if ((isPdf && !window.pdfjsLib) || (isDocx && !window.JSZip)){ return showErr('The checker could not load its reader. Check your internet connection and try again.'); }
+    $('busy').hidden = false;
+    var r = new FileReader();
+    r.onerror = function(){ fail(); };
+    r.onload = function(){
+      var job = isPdf ? readPdf(r.result) : readDocx(r.result);
+      job.then(function(d){ last = d; $('busy').hidden = true; render(analyse(d.text, d.pages, $('jd').value)); })
+         .catch(function(){ fail(); });
+    };
+    r.readAsArrayBuffer(f);
+    function fail(){ $('busy').hidden = true; showErr('We could not read this file. If it is password-protected or a scan, save it again as a normal PDF or DOCX and retry.'); }
+  });
+
+  $('jd').addEventListener('input', function(){ clearTimeout(tmr); tmr = setTimeout(function(){ if (last) render(analyse(last.text, last.pages, $('jd').value), true); }, 600); });
+  function tr(k){ var A = window.AR || {}; return document.documentElement.lang === 'ar' && A[k] ? A[k] : k; }
+  function showErr(m){ $('busy').hidden = true; $('err').textContent = tr(m); $('err').hidden = false; }
+  function ph(){ $('jd').placeholder = tr('Paste the full job description here\u2026'); }
+  new MutationObserver(ph).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  window.addEventListener('load', ph);
+})();
+</script>
+<script src="js/ar.js" defer></script>
+<script defer src="data:text/javascript;base64,LyogRXh0cmEgQXJhYmljIHRleHQgKG5ldyBjaGVja2VyIHBhZ2UsIG1lbnUgbGluaywgYmVmb3JlL2FmdGVyIGxpc3QpLiBMb2FkcyBhZnRlciBhci5qczsgbmV2ZXIgb3ZlcnJpZGVzIGFuIGV4aXN0aW5nIGtleS4gKi8KKGZ1bmN0aW9uKCl7CnZhciBBPXdpbmRvdy5BUj13aW5kb3cuQVJ8fHt9Owp2YXIgWD17CiJGcmVlIENWIENoZWNrZXIiOiLZgdin2K3YtSDYp9mE2LPZitix2Kkg2KfZhNiw2KfYqtmK2Kkg2KfZhNmF2KzYp9mG2YoiLAoiRnJlZSBBVFMgQ1YgQ2hlY2siOiLYp9mB2K3YtSDYs9mK2LHYqtmDINmF2KzYp9mG2YvYpyAoQVRTKSIsCiJEcmFnIHRoZSBzbGlkZXIsIG9yIHRhcCBCZWZvcmUgLyBBZnRlciwgdG8gY29tcGFyZSBhIHR5cGljYWwgQ1Ygd2l0aCB0aGUgc2FtZSBDViBwcm9mZXNzaW9uYWxseSByZXdyaXR0ZW4uIjoi2KfYs9it2Kgg2KfZhNmF2KTYtNix2Iwg2KPZiCDYp9i22LrYtyDYudmE2YkgwqvZgtio2YTCuyAvIMKr2KjYudivwrvYjCDZhNmE2YXZgtin2LHZhtipINio2YrZhiDYs9mK2LHYqSDYsNin2KrZitipINi52KfYr9mK2Kkg2YjZhtmB2LMg2KfZhNiz2YrYsdipINio2LnYryDYpdi52KfYr9ipINmD2KrYp9io2KrZh9inINio2KfYrdiq2LHYp9mB2YrYqS4iLAoiQmVmb3JlIjoi2YLYqNmEIiwiQ29tcGFyZSI6ItmF2YLYp9ix2YbYqSIsIkFmdGVyIjoi2KjYudivIiwKIk5hbWUgYW5kIHRpdGxlIjoi2KfZhNin2LPZhSDZiNin2YTZhdiz2YXZiSDYp9mE2YjYuNmK2YHZiiIsCiJCZWZvcmU6IGxvd2VyY2FzZSBuYW1lLCBhZ2UgYW5kIHJlbGlnaW9uLCBubyBqb2IgdGl0bGUuIjoi2YLYqNmEOiDYp9iz2YUg2KjYo9it2LHZgSDYtdi62YrYsdip2Iwg2YXYuSDYp9mE2LnZhdixINmI2KfZhNiv2YrYp9mG2KnYjCDZiNio2YTYpyDZhdiz2YXZiSDZiNi42YrZgdmKLiIsCiJBZnRlcjogcHJvcGVyIG5hbWUsIGpvYiB0aXRsZSBhbmQgbG9jYXRpb24gYXQgdGhlIHRvcC4iOiLYqNi52K86INin2LPZhSDZhdmD2KrZiNioINio2LTZg9mEINi12K3Zitit2Iwg2YXYuSDYp9mE2YXYs9mF2Ykg2KfZhNmI2LjZitmB2Yog2YjYp9mE2YXZiNmC2Lkg2YHZiiDYp9mE2KPYudmE2YkuIiwKIlN1bW1hcnkiOiLYp9mE2YXZhNiu2LUiLAoiQmVmb3JlOiBhIHdpc2ggKFx1MjAxY3RvIGdldCBqb2JcdTIwMWQpIHRoYXQgc2F5cyBub3RoaW5nIGFib3V0IHlvdS4iOiLZgtio2YQ6INij2YXZhtmK2KkgKMKrdG8gZ2V0IGpvYsK7KSDZhNinINiq2YLZiNmEINi02YrYptmL2Kcg2LnZhtmDLiIsCiJBZnRlcjogb25lIGxpbmUgd2l0aCB5b3VyIHJvbGUsIDcrIHllYXJzIGFuZCBzZWN0b3IuIjoi2KjYudivOiDYs9i32LEg2YjYp9it2K8g2YrYsNmD2LEg2K/ZiNix2YMg2KfZhNmI2LjZitmB2Yog2YjYrtio2LHYqtmDICg3KyDYs9mG2YjYp9iqKSDZiNmC2LfYp9i52YMuIiwKIkV4cGVyaWVuY2UiOiLYp9mE2K7YqNix2Kkg2KfZhNi52YXZhNmK2KkiLAoiQmVmb3JlOiB2YWd1ZSBkdXRpZXMsIG5vIGRhdGVzLCBubyByZXN1bHRzLiI6ItmC2KjZhDog2YXZh9in2YUg2LrYp9mF2LbYqdiMINio2YTYpyDYqtmI2KfYsdmK2K4g2YjZhNinINmG2KrYp9im2KwuIiwKIkFmdGVyOiByb2xlcyB3aXRoIGRhdGVzIGFuZCBtZWFzdXJhYmxlIHJlc3VsdHMgKDggb2ZmaWNlcnMsIDMwJSkuIjoi2KjYudivOiDZiNi42KfYptmBINio2KrZiNin2LHZitiuINmI2YbYqtin2KbYrCDZgtin2KjZhNipINmE2YTZgtmK2KfYsyAoOCDYttio2KfYt9iMIDMwJSkuIiwKIlNraWxscyI6Itin2YTZhdmH2KfYsdin2KoiLAoiQmVmb3JlOiBnZW5lcmljIHRyYWl0cywgb25lIG9mIHRoZW0gcmVwZWF0ZWQuIjoi2YLYqNmEOiDYtdmB2KfYqiDYudin2YXYqdiMINmI2KXYrdiv2KfZh9inINmF2YPYsdix2KkuIiwKIkFmdGVyOiBzcGVjaWZpYyBza2lsbHMgdGhhdCBBVFMgc29mdHdhcmUgY2FuIG1hdGNoIHRvIGEgam9iIGFkdmVydC4iOiLYqNi52K86INmF2YfYp9ix2KfYqiDZhdit2K/Yr9ipINmK2LPYqti32YrYuSDZhti42KfZhSBBVFMg2YXYt9in2KjZgtiq2YfYpyDZhdi5INil2LnZhNin2YYg2KfZhNmI2LjZitmB2KkuIiwKIlZpc2EgYW5kIG5vdGljZSI6Itin2YTYqtij2LTZitix2Kkg2YjZgdiq2LHYqSDYp9mE2KXYtNi52KfYsSIsCiJCZWZvcmU6IHF1ZXN0aW9uIG1hcmtzLiI6ItmC2KjZhDog2LnZhNin2YXYp9iqINin2LPYqtmB2YfYp9mFLiIsCiJBZnRlcjogdmlzYSBzdGF0dXMgYW5kIG5vdGljZSBwZXJpb2Qgc2hvd24gY2xlYXJseS4iOiLYqNi52K86INit2KfZhNipINin2YTYqtij2LTZitix2Kkg2YjZgdiq2LHYqSDYp9mE2KXYtNi52KfYsSDYuNin2YfYsdiq2KfZhiDYqNmI2LbZiNitLiIsCiJXZSB3aWxsIHJldmlldyBpdCBhbmQgdGVsbCB5b3Ugd2hhdCB0byBpbXByb3ZlLiBUaGlzIGlzIGEgZnJlZSBtYW51YWwgcmV2aWV3IGJ5IG91ciB0ZWFtLiI6Itiz2YbYsdin2KzYudmH2Kcg2YjZhtiu2KjYsdmDINio2YXYpyDZitis2Kgg2KrYrdiz2YrZhtmHLiDZh9iw2Ycg2YXYsdin2KzYudipINmK2K/ZiNmK2Kkg2YXYrNin2YbZitipINmK2YLZiNmFINio2YfYpyDZgdix2YrZgtmG2KcuIiwKIldhbnQgYW4gaW5zdGFudCBhdXRvbWF0aWMgcmVzdWx0IGZpcnN0PyI6ItmH2YQg2KrYsdmK2K8g2YbYqtmK2KzYqSDYqtmE2YLYp9im2YrYqSDZgdmI2LHZitipINij2YjZhNin2YvYnyIsCiJUcnkgdGhlIGZyZWUgQVRTIGNoZWNrZXIiOiLYrNix2ZHYqCDZgdin2K3YtSBBVFMg2KfZhNmF2KzYp9mG2YoiLAoiRnJlZSBBVFMgQ1YgQ2hlY2tlciI6ItmB2KfYrdi1INin2YTYs9mK2LHYqSDYp9mE2LDYp9iq2YrYqSDYp9mE2YXYrNin2YbZiiAoQVRTKSIsCiJGcmVlIHRvb2wiOiLYo9iv2KfYqSDZhdis2KfZhtmK2KkiLAoiVXBsb2FkIHlvdXIgQ1YgKFBERiBvciBXb3JkKS4gV2UgcmVhZCBpdCBpbiB5b3VyIGJyb3dzZXIgdGhlIHdheSBBVFMgc29mdHdhcmUgYW5kIGEgVUFFIHJlY3J1aXRlciB3b3VsZDogd29yZGluZywgbnVtYmVycywgZGF0ZXMsIGdhcHMsIFVBRSBkZXRhaWxzIGFuZCwgaWYgeW91IHBhc3RlIGEgam9iIGFkdmVydCwga2V5d29yZCBtYXRjaC4gWW91ciBmaWxlIGlzIG5vdCB1cGxvYWRlZCBhbnl3aGVyZS4iOiLYp9ix2YHYuSDYs9mK2LHYqtmDINin2YTYsNin2KrZitipIChQREYg2KPZiCBXb3JkKS4g2YbZgtix2KTZh9inINiv2KfYrtmEINmF2KrYtdmB2K3ZgyDZg9mF2Kcg2YrZgtix2KTZh9inINmG2LjYp9mFIEFUUyDZiNmF2LPYpNmI2YQg2KfZhNiq2YjYuNmK2YEg2YHZiiDYp9mE2KXZhdin2LHYp9iqOiDYp9mE2LXZitin2LrYqSDZiNin2YTYo9ix2YLYp9mFINmI2KfZhNiq2YjYp9ix2YrYriDZiNin2YTZgdis2YjYp9iqINmI2KrZgdin2LXZitmEINin2YTYpdmF2KfYsdin2KrYjCDZiNmF2LfYp9io2YLYqSDYp9mE2YPZhNmF2KfYqiDYp9mE2YXZgdiq2KfYrdmK2Kkg2KXYsNinINmE2LXZgtiqINil2LnZhNin2YYg2KfZhNmI2LjZitmB2KkuINmF2YTZgdmDINmE2Kcg2YrZj9ix2YHYuSDYpdmE2Ykg2KPZiiDZhdmD2KfZhi4iLAoiMS4gVXBsb2FkIHlvdXIgQ1YiOiIxLiDYp9ix2YHYuSDYs9mK2LHYqtmDINin2YTYsNin2KrZitipIiwKIlRhcCB0byBjaG9vc2UgeW91ciBDViI6Itin2LbYuti3INmE2KfYrtiq2YrYp9ixINiz2YrYsdiq2YMg2KfZhNiw2KfYqtmK2KkiLAoiT3B0aW9uYWw6IHBhc3RlIHRoZSBqb2IgYWR2ZXJ0Ijoi2KfYrtiq2YrYp9ix2Yo6INin2YTYtdmCINil2LnZhNin2YYg2KfZhNmI2LjZitmB2KkiLAoidG8gc2VlIHlvdXIgQVRTIGtleXdvcmQgbWF0Y2giOiLZhNmF2LnYsdmB2Kkg2YXYr9mJINmF2LfYp9io2YLYqSDYs9mK2LHYqtmDINmE2YTZg9mE2YXYp9iqINin2YTZhdmB2KrYp9it2YrYqSIsCiJQYXN0ZSB0aGUgZnVsbCBqb2IgZGVzY3JpcHRpb24gaGVyZVx1MjAyNiI6Itin2YTYtdmCINin2YTZiNi12YEg2KfZhNmI2LjZitmB2Yog2KfZhNmD2KfZhdmEINmH2YbYp+KApiIsCiJZb3VyIGZpbGUgc3RheXMgb24geW91ciBkZXZpY2UuIjoi2YXZhNmB2YMg2YrYqNmC2Ykg2LnZhNmJINis2YfYp9iy2YMuIiwKIlJlYWRpbmcgeW91ciBDVlx1MjAyNiI6Itis2KfYsdmNINmC2LHYp9ih2Kkg2LPZitix2KrZgyDYp9mE2LDYp9iq2YrYqeKApiIsCiJXYW50IHVzIHRvIGZpeCBpdD8iOiLZh9mEINiq2LHZitivINij2YYg2YbYtdmE2K3Zh9inINmE2YPYnyIsCiJTZW5kIHlvdXIgQ1Ygb24gV2hhdHNBcHAgZm9yIGEgZnJlZSByZXZpZXcuIjoi2KPYsdiz2YQg2LPZitix2KrZgyDYp9mE2LDYp9iq2YrYqSDYudio2LEg2YjYp9iq2LPYp9ioINmE2YXYsdin2KzYudipINmF2KzYp9mG2YrYqS4iLAoiU2VuZCBteSBDViBvbiBXaGF0c0FwcCI6Itij2LHYs9mEINiz2YrYsdiq2Yog2KfZhNiw2KfYqtmK2Kkg2LnYqNixINmI2KfYqtiz2KfYqCIsCiJQbGVhc2UgY2hvb3NlIGEgUERGIG9yIERPQ1ggZmlsZS4gT2xkIC5kb2MgZmlsZXMgYXJlIG5vdCBzdXBwb3J0ZWQ7IHNhdmUgdGhlbSBhcyAuZG9jeCBmaXJzdC4iOiLZitix2KzZiSDYp9iu2KrZitin2LEg2YXZhNmBIFBERiDYo9mIIERPQ1guINmF2YTZgdin2KogLmRvYyDYp9mE2YLYr9mK2YXYqSDYutmK2LEg2YXYr9i52YjZhdip2Jsg2KfYrdmB2LjZh9inINio2LXZiti62KkgLmRvY3gg2KPZiNmE2KfZiy4iLAoiVGhpcyBmaWxlIGlzIGxhcmdlciB0aGFuIDUgTUIuIFBsZWFzZSBjaG9vc2UgYSBzbWFsbGVyIGZpbGUuIjoi2K3YrNmFINmH2LDYpyDYp9mE2YXZhNmBINij2YPYqNixINmF2YYgNSDZhdmK2LrYp9io2KfZitiqLiDZitix2KzZiSDYp9iu2KrZitin2LEg2YXZhNmBINij2LXYutixLiIsCiJUaGUgY2hlY2tlciBjb3VsZCBub3QgbG9hZCBpdHMgcmVhZGVyLiBDaGVjayB5b3VyIGludGVybmV0IGNvbm5lY3Rpb24gYW5kIHRyeSBhZ2Fpbi4iOiLYqti52LDZkdixINiq2K3ZhdmK2YQg2KPYr9in2Kkg2KfZhNmC2LHYp9ih2KkuINiq2K3ZgtmCINmF2YYg2KfYqti12KfZhNmDINio2KfZhNil2YbYqtix2YbYqiDZiNit2KfZiNmEINmF2LHYqSDYo9iu2LHZiS4iLAoiV2UgY291bGQgbm90IHJlYWQgdGhpcyBmaWxlLiBJZiBpdCBpcyBwYXNzd29yZC1wcm90ZWN0ZWQgb3IgYSBzY2FuLCBzYXZlIGl0IGFnYWluIGFzIGEgbm9ybWFsIFBERiBvciBET0NYIGFuZCByZXRyeS4iOiLYqti52LDZkdix2Kog2YLYsdin2KHYqSDZh9iw2Kcg2KfZhNmF2YTZgS4g2KXYsNinINmD2KfZhiDZhdit2YXZitmL2Kcg2KjZg9mE2YXYqSDZhdix2YjYsSDYo9mIINi12YjYsdipINmF2YXYs9mI2K3YqSDYttmI2KbZitmL2KfYjCDZgdin2K3Zgdi42Ycg2YXZhiDYrNiv2YrYryDZg9mF2YTZgSBQREYg2KPZiCBET0NYINi52KfYr9mKINmI2KPYudivINin2YTZhdit2KfZiNmE2KkuIgp9Owpmb3IodmFyIGsgaW4gWClpZighT2JqZWN0LnByb3RvdHlwZS5oYXNPd25Qcm9wZXJ0eS5jYWxsKEEsaykpQVtrXT1YW2tdOwp9KSgpOwo="></script>
+<script src="js/scripts.js" defer></script>
+</body>
+</html>

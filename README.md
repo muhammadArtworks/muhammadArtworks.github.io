@@ -7,7 +7,9 @@ Static website for GitHub Pages. No build step, no frameworks.
 - `terms.html`, `privacy.html`, `project.html` (ATS guide), `404.html` - standalone pages in the same design
 - `css/styles.css` - all styling (colours are variables at the top)
 - `js/scripts.js` - language switch, mobile menu, CV upload, contact form, pop-ups
-- `js/ar.js` - all Arabic text (key = exact English text on the page)
+- `js/ar.js` - Arabic text (key = exact English text on the page)
+- `js/ar-extra.js` - extra Arabic text for the checker page and newer sections (same key rule; never overrides ar.js)
+- `checker.html` - free ATS CV checker (runs in the browser, nothing is uploaded)
 - `fonts/` - Frutiger LT Arabic 65 Bold (Arabic headings and buttons)
 - `images/` - logo, favicons, share image, review photos, real project image
 - `docs/cv-upload-apps-script.gs` - the Google Apps Script that receives CV uploads

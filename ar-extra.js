@@ -1,0 +1,46 @@
+/* Extra Arabic text (new checker page, menu link, before/after list). Loads after ar.js; never overrides an existing key. */
+(function(){
+var A=window.AR=window.AR||{};
+var X={
+"Free CV Checker":"فاحص السيرة الذاتية المجاني",
+"Free ATS CV Check":"افحص سيرتك مجانًا (ATS)",
+"Drag the slider, or tap Before / After, to compare a typical CV with the same CV professionally rewritten.":"اسحب المؤشر، أو اضغط على «قبل» / «بعد»، للمقارنة بين سيرة ذاتية عادية ونفس السيرة بعد إعادة كتابتها باحترافية.",
+"Before":"قبل","Compare":"مقارنة","After":"بعد",
+"Name and title":"الاسم والمسمى الوظيفي",
+"Before: lowercase name, age and religion, no job title.":"قبل: اسم بأحرف صغيرة، مع العمر والديانة، وبلا مسمى وظيفي.",
+"After: proper name, job title and location at the top.":"بعد: اسم مكتوب بشكل صحيح، مع المسمى الوظيفي والموقع في الأعلى.",
+"Summary":"الملخص",
+"Before: a wish (\u201cto get job\u201d) that says nothing about you.":"قبل: أمنية («to get job») لا تقول شيئًا عنك.",
+"After: one line with your role, 7+ years and sector.":"بعد: سطر واحد يذكر دورك الوظيفي وخبرتك (7+ سنوات) وقطاعك.",
+"Experience":"الخبرة العملية",
+"Before: vague duties, no dates, no results.":"قبل: مهام غامضة، بلا تواريخ ولا نتائج.",
+"After: roles with dates and measurable results (8 officers, 30%).":"بعد: وظائف بتواريخ ونتائج قابلة للقياس (8 ضباط، 30%).",
+"Skills":"المهارات",
+"Before: generic traits, one of them repeated.":"قبل: صفات عامة، وإحداها مكررة.",
+"After: specific skills that ATS software can match to a job advert.":"بعد: مهارات محددة يستطيع نظام ATS مطابقتها مع إعلان الوظيفة.",
+"Visa and notice":"التأشيرة وفترة الإشعار",
+"Before: question marks.":"قبل: علامات استفهام.",
+"After: visa status and notice period shown clearly.":"بعد: حالة التأشيرة وفترة الإشعار ظاهرتان بوضوح.",
+"We will review it and tell you what to improve. This is a free manual review by our team.":"سنراجعها ونخبرك بما يجب تحسينه. هذه مراجعة يدوية مجانية يقوم بها فريقنا.",
+"Want an instant automatic result first?":"هل تريد نتيجة تلقائية فورية أولاً؟",
+"Try the free ATS checker":"جرّب فاحص ATS المجاني",
+"Free ATS CV Checker":"فاحص السيرة الذاتية المجاني (ATS)",
+"Free tool":"أداة مجانية",
+"Upload your CV (PDF or Word). We read it in your browser the way ATS software and a UAE recruiter would: wording, numbers, dates, gaps, UAE details and, if you paste a job advert, keyword match. Your file is not uploaded anywhere.":"ارفع سيرتك الذاتية (PDF أو Word). نقرؤها داخل متصفحك كما يقرؤها نظام ATS ومسؤول التوظيف في الإمارات: الصياغة والأرقام والتواريخ والفجوات وتفاصيل الإمارات، ومطابقة الكلمات المفتاحية إذا لصقت إعلان الوظيفة. ملفك لا يُرفع إلى أي مكان.",
+"1. Upload your CV":"1. ارفع سيرتك الذاتية",
+"Tap to choose your CV":"اضغط لاختيار سيرتك الذاتية",
+"Optional: paste the job advert":"اختياري: الصق إعلان الوظيفة",
+"to see your ATS keyword match":"لمعرفة مدى مطابقة سيرتك للكلمات المفتاحية",
+"Paste the full job description here\u2026":"الصق الوصف الوظيفي الكامل هنا…",
+"Your file stays on your device.":"ملفك يبقى على جهازك.",
+"Reading your CV\u2026":"جارٍ قراءة سيرتك الذاتية…",
+"Want us to fix it?":"هل تريد أن نصلحها لك؟",
+"Send your CV on WhatsApp for a free review.":"أرسل سيرتك الذاتية عبر واتساب لمراجعة مجانية.",
+"Send my CV on WhatsApp":"أرسل سيرتي الذاتية عبر واتساب",
+"Please choose a PDF or DOCX file. Old .doc files are not supported; save them as .docx first.":"يرجى اختيار ملف PDF أو DOCX. ملفات .doc القديمة غير مدعومة؛ احفظها بصيغة .docx أولاً.",
+"This file is larger than 5 MB. Please choose a smaller file.":"حجم هذا الملف أكبر من 5 ميغابايت. يرجى اختيار ملف أصغر.",
+"The checker could not load its reader. Check your internet connection and try again.":"تعذّر تحميل أداة القراءة. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
+"We could not read this file. If it is password-protected or a scan, save it again as a normal PDF or DOCX and retry.":"تعذّرت قراءة هذا الملف. إذا كان محميًا بكلمة مرور أو صورة ممسوحة ضوئيًا، فاحفظه من جديد كملف PDF أو DOCX عادي وأعد المحاولة."
+};
+for(var k in X)if(!Object.prototype.hasOwnProperty.call(A,k))A[k]=X[k];
+})();
